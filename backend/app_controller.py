@@ -743,6 +743,9 @@ class AppController(QObject):
                 allTagsExclusionAvailable=self._metadata_capabilities.get("set_image_all_embedded_tags_excluded", False),
             )
             self._display(payload["loaded"], payload["review"])
+            if payload.get("startup_error"):
+                self._state(State.ERROR, "Connected to DonkeyLens. Select an image there, then click Reload image.")
+                self._update(errorMessage=payload["startup_error"])
         elif kind == "loaded":
             self._display(payload["loaded"], payload["review"])
         elif kind == "analyzed":
