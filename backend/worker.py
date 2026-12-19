@@ -233,11 +233,20 @@ class Worker(QThread):
                                 await asyncio.sleep(0.5 * 2 ** attempt)
                         sets = await client.list_sets()
                         saved = journal.restore(self.config.mcp_url)
-                        selected_image = bool(saved and saved.get("selected_image"))
+                        can_read_selected = getattr(client, "can_read_selected_image", False)
+                        fallback_to_current_image = can_read_selected and not sets and not saved and not self.config.default_set
+                        selected_image = bool(saved and saved.get("selected_image")) or fallback_to_current_image
+                        startup_error = ""
                         if selected_image:
                             selected = {"id": 0, "name": "Current selected image", "member_count": 1}
                             offset = 0
-                            image = await client.load_selected_image()
+                            try:
+                                image = await client.load_selected_image()
+                            except Exception as error:
+                                if not fallback_to_current_image:
+                                    raise
+                                image = None
+                                startup_error = error_text(error)
                         else:
                             selected = select_startup_set(sets, self.config.default_set, saved)
                             offset = saved["offset"] if saved else 0
@@ -251,7 +260,8 @@ class Worker(QThread):
                             "can_replace_tags": getattr(client, "can_replace_tags", False),
                             "metadata_capabilities": getattr(client, "metadata_capabilities", {}),
                             "selected_image": selected_image,
-                            "can_read_selected_image": getattr(client, "can_read_selected_image", False),
+                            "can_read_selected_image": can_read_selected,
+                            "startup_error": startup_error,
                             "tools": {name: tool.input_schema for name, tool in client.tools.items()},
                         })
                     elif command.kind == "reset":

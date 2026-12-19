@@ -62,9 +62,10 @@ review must be resolved before reloading, so a different image cannot silently
 replace your draft.
 
 Startup restores the last review when possible. Without saved progress, it opens
-the preferred set or the first available set. Set `DEFAULT_IMAGE_SET` before
-starting to choose a preferred set for new reviews. This guide uses `smoke-test`;
-your sets can have any names.
+the preferred set or the first available set. If there are no sets and no set is
+configured, Tagger uses **Current selected image** when DonkeyLens supports it.
+Set `DEFAULT_IMAGE_SET` before starting to choose a preferred set for new reviews.
+This guide uses `smoke-test`; your sets can have any names.
 
 ![The smoke-test set selected in the toolbar, with the image viewer and tag review panel](readme_hs.png)
 

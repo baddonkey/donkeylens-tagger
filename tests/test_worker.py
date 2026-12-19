@@ -75,6 +75,52 @@ def controlled_services(monkeypatch):
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("has_selection", [True, False])
+async def test_connect_without_sets_uses_current_image(gui, tmp_path, controlled_services, monkeypatch, has_selection):
+    preview = {"record": {"id": 1, "path": "/current.jpg"}}
+
+    class SelectedImageClient:
+        can_write = False
+        can_read_selected_image = True
+        tools = {}
+
+        async def list_sets(self):
+            return []
+
+        async def load_selected_image(self):
+            if not has_selection:
+                raise RuntimeError("No image is selected.")
+            return preview
+
+    @asynccontextmanager
+    async def open_mcp(config):
+        yield SelectedImageClient()
+
+    monkeypatch.setattr("backend.worker.McpClient.open", open_mcp)
+    worker = Worker(Config(), str(tmp_path))
+    result = asyncio.get_running_loop().create_future()
+
+    def receive(kind, token, payload):
+        if kind in {"connected", "error"}:
+            result.set_result((kind, payload))
+
+    worker.result.connect(receive)
+    worker.submit(Command("connect", 1))
+    running = asyncio.create_task(worker._run())
+    try:
+        kind, payload = await asyncio.wait_for(result, 1)
+        assert kind == "connected", payload
+        assert payload["selected_image"]
+        assert payload["selected"]["name"] == "Current selected image"
+        assert payload["loaded"] == (preview if has_selection else None)
+        assert payload["startup_error"] == ("" if has_selection else "No image is selected.")
+    finally:
+        running.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await running
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize("mode", ["image", "refine"])
 async def test_preview_loads_do_not_wait_for_inference_and_pending_work_is_coalesced(gui, tmp_path, controlled_services, mode):
     worker = Worker(Config(), str(tmp_path))
