@@ -4,7 +4,7 @@ import tomllib
 
 
 try:
-    __version__ = version("tag-exif-turbo")
+    __version__ = version("donkeylens-tagger")
 except PackageNotFoundError:
     with (Path(__file__).parent.parent / "pyproject.toml").open("rb") as manifest:
         __version__ = tomllib.load(manifest)["project"]["version"]

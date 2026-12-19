@@ -38,7 +38,7 @@ def main() -> int:
         venv.EnvBuilder(with_pip=True).create(environment)
         scripts = environment / ("Scripts" if os.name == "nt" else "bin")
         python = scripts / ("python.exe" if os.name == "nt" else "python")
-        launcher = scripts / ("tag-exif-turbo.exe" if os.name == "nt" else "tag-exif-turbo")
+        launcher = scripts / ("donkeylens-tagger.exe" if os.name == "nt" else "donkeylens-tagger")
         settings = temporary / "settings"
         env = {**os.environ, "QT_QPA_PLATFORM": "offscreen", "QT_QUICK_CONTROLS_STYLE": "Basic",
                "PYTHONUTF8": "1", "HOME": str(temporary), "USERPROFILE": str(temporary),
@@ -50,7 +50,7 @@ def main() -> int:
         subprocess.run([str(python), "-m", "pip", "install", str(wheel)], cwd=temporary, env=env, check=True, timeout=300)
         result = subprocess.run([str(launcher), "--version"], cwd=temporary, env=env, check=True,
                                 capture_output=True, text=True, timeout=30)
-        assert version in result.stdout, result.stdout
+        assert result.stdout.strip() == f"DonkeyLens Tagger {version}", result.stdout
         bootstrap = """
 import sys
 from pathlib import Path
@@ -60,7 +60,7 @@ QSettings.setDefaultFormat(QSettings.Format.IniFormat)
 QSettings.setPath(QSettings.Format.IniFormat, QSettings.Scope.UserScope, sys.argv[1])
 import main
 assert Path(main.__file__).resolve().is_relative_to(Path(sys.prefix).resolve())
-sys.argv = ['tag-exif-turbo', '--smoke']
+sys.argv = ['donkeylens-tagger', '--smoke']
 raise SystemExit(main.main())
 """
         subprocess.run([str(python), "-I", "-c", bootstrap, str(settings)], cwd=temporary,

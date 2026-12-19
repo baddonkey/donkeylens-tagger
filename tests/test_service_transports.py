@@ -64,7 +64,7 @@ def local_http_server(allow_http_endpoint):
 @pytest.fixture
 def mcp_service(local_http_server):
     @contextmanager
-    def service(modern=True):
+    def service(modern=True, server_name="donkeylens"):
         image = QImage(32, 24, QImage.Format.Format_RGB32)
         image.fill(0xFF448855)
         data = QByteArray()
@@ -80,7 +80,7 @@ def mcp_service(local_http_server):
                     "metadata": {"XMP-dc:Subject": ["private"], "IFD0:ImageDescription": "Fixture caption"}},
             selected_changed=False, fail_description=False, writes=[],
         )
-        server = MCPServer(name="exif-turbo", log_level="ERROR")
+        server = MCPServer(name=server_name, log_level="ERROR")
 
         def check_identity(image_id, path):
             if image_id != state.record["id"] or path != state.record["path"]:
@@ -159,8 +159,9 @@ def mcp_service(local_http_server):
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("modern", [False, True])
-async def test_mcp_real_discovery_preview_and_optional_writes(gui, mcp_service, modern):
-    with mcp_service(modern) as (config, state):
+@pytest.mark.parametrize("server_name", ["donkeylens", "exif-turbo"])
+async def test_mcp_real_discovery_preview_and_optional_writes(gui, mcp_service, modern, server_name):
+    with mcp_service(modern, server_name) as (config, state):
         async with McpClient.open(config) as client:
             assert (await client.list_sets())[0]["name"] == "fixture-set"
             loaded = await client.load_image(1, 0)

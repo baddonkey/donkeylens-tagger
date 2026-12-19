@@ -27,8 +27,8 @@ def show_startup_window(window) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Exif Turbo AI Tagger")
-    parser.add_argument("--version", action="version", version=f"Exif Turbo AI Tagger {__version__}")
+    parser = argparse.ArgumentParser(description="DonkeyLens Tagger")
+    parser.add_argument("--version", action="version", version=f"DonkeyLens Tagger {__version__}")
     parser.add_argument("--smoke", action="store_true", help="Load QML and exit without network requests")
     parser.add_argument("--live-check", action="store_true", help="Read a real preview and analyze it, then exit without writing tags")
     parser.add_argument("--screenshot", type=Path, help="Capture the window at smoke/live-check completion")
@@ -39,18 +39,20 @@ def main() -> int:
     os.environ.setdefault("QT_QUICK_CONTROLS_STYLE", "Basic")
     set_windows_taskbar_identity()
     app = QGuiApplication(sys.argv)
+    # Keep the existing QSettings and AppDataLocation namespaces across the rebrand.
     app.setOrganizationName("ExifTurbo")
     app.setApplicationName("AI Tagger")
+    app.setApplicationDisplayName("DonkeyLens Tagger")
     app.setApplicationVersion(__version__)
     try:
         instance = SingleInstance(Path(QStandardPaths.writableLocation(QStandardPaths.StandardLocation.AppDataLocation)), app)
         primary = instance.start(activate=not (args.smoke or args.live_check))
     except (OSError, RuntimeError) as error:
-        print(f"Cannot start Exif Turbo AI Tagger: {error}", file=sys.stderr)
+        print(f"Cannot start DonkeyLens Tagger: {error}", file=sys.stderr)
         return 1
     if not primary:
         if args.smoke or args.live_check:
-            print("Exif Turbo AI Tagger is already running. Close it before running diagnostics.", file=sys.stderr)
+            print("DonkeyLens Tagger is already running. Close it before running diagnostics.", file=sys.stderr)
             return 1
         return 0
     app.aboutToQuit.connect(instance.close)

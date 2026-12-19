@@ -13,7 +13,7 @@ ToolBar {
         spacing: 18
         ColumnLayout {
             spacing: 3
-            Label { text: "Exif Turbo AI Tagger"; font.pixelSize: 19; font.weight: Font.DemiBold }
+            Label { text: "DonkeyLens Tagger"; font.pixelSize: 19; font.weight: Font.DemiBold }
             RowLayout {
                 spacing: 12
                 StatusIndicator { text: "MCP"; connected: appController.mcpConnected }
@@ -57,7 +57,7 @@ ToolBar {
             enabled: appController.canReloadCurrentImage
             onClicked: appController.reloadCurrentImage()
             ToolTip.visible: hovered
-            ToolTip.text: "Load the image currently selected in Exif Turbo"
+            ToolTip.text: "Load the image currently selected in DonkeyLens"
             Accessible.name: "Reload current image"
         }
         ColumnLayout {

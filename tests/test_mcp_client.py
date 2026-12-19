@@ -63,6 +63,19 @@ def test_invalid_preview_rejected():
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("scheme", ["donkeylens", "exif-turbo"])
+async def test_preview_reads_companion_mcp_resource(scheme):
+    uri = f"{scheme}://images/42/preview"
+
+    async def read_resource(requested_uri):
+        assert requested_uri == uri
+        return SimpleNamespace(contents=[SimpleNamespace(blob=base64.b64encode(b"preview"))])
+
+    client = McpClient(SimpleNamespace(read_resource=read_resource), Config())
+    assert await client.preview_bytes({"preview_uri": uri}, None) == b"preview"
+
+
+@pytest.mark.asyncio
 async def test_batch_per_image_failure():
     client = McpClient(None, Config())
     client.can_write = True

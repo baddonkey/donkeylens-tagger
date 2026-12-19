@@ -1,10 +1,10 @@
 # Screenshot Image Credits
 
-The README hero and user-guide screenshots are captures of Exif Turbo AI Tagger.
+The README hero and user-guide screenshots feature DonkeyLens Tagger.
 The sample-photo source records are published by
-[Exif Turbo](https://github.com/baddonkey/exif-turbo) in its
-[sample-data attribution manifest](https://github.com/baddonkey/exif-turbo/blob/main/tests/sample-data/ATTRIBUTION.md)
-and [screenshot licensing notes](https://github.com/baddonkey/exif-turbo/blob/main/docs/screenshots/README.md).
+[DonkeyLens](https://github.com/baddonkey/donkeylens) in its
+[sample-data attribution manifest](https://github.com/baddonkey/donkeylens/blob/main/tests/sample-data/ATTRIBUTION.md)
+and [screenshot licensing notes](https://github.com/baddonkey/donkeylens/blob/main/docs/screenshots/README.md).
 
 ## Gruyeres Castle
 
@@ -55,8 +55,10 @@ the licence for the application's source code.
 
 ## How the Screenshots Were Made
 
-Captured on 2026-10-18 from the actual **smoke-test** set through read-only Exif
-Turbo MCP calls, with real Ollama suggestions. The capture used an isolated local
+The original captures were made on 2026-10-18 from the actual **smoke-test** set
+through read-only Exif Turbo MCP calls, with real Ollama suggestions. The app
+title and MCP label were recaptured for the DonkeyLens rebrand; the photos and
+review content are unchanged. The original capture used an isolated local
 review and refused metadata-writing MCP tools and Apply/reset commands. It did not
 change the original files, save sidecar edits, reset user progress or change saved
 service settings. Tag-removal and description-exclusion examples are local drafts.

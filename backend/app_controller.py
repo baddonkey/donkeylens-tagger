@@ -68,7 +68,7 @@ class AppController(QObject):
         self.settings = QSettings()
         self.flow = Workflow()
         self._values = {
-            "statusMessage": "Connect to Exif Turbo and Ollama to begin",
+            "statusMessage": "Connect to DonkeyLens and Ollama to begin",
             "windowWidth": self.settings.value("windowWidth", 1280, int),
             "windowHeight": self.settings.value("windowHeight", 820, int),
             "splitRatio": self.settings.value("splitRatio", 0.65, float),
@@ -380,7 +380,7 @@ class AppController(QObject):
     @Slot()
     def selectCurrentImage(self) -> None:
         if not self._can_read_selected_image:
-            self._update(errorMessage="The connected Exif Turbo server does not expose get_selected_image.")
+            self._update(errorMessage="The connected DonkeyLens server does not expose get_selected_image.")
             return
         self._navigate(("selected", None))
 
