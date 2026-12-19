@@ -1,10 +1,10 @@
-# Exif Turbo AI Tagger
+# DonkeyLens Tagger
 
-A desktop companion to [Exif Turbo](https://github.com/baddonkey/exif-turbo) and
+A desktop companion to [DonkeyLens](https://github.com/baddonkey/donkeylens) and
 [Ollama](https://ollama.com/). Review AI-generated tags and descriptions, choose
 which embedded metadata to include, and save only the changes you approve.
 
-![Exif Turbo AI Tagger reviewing the smoke-test image set](docs/readme_hs.png)
+![DonkeyLens Tagger reviewing the smoke-test image set](docs/readme_hs.png)
 
 Photo: &copy; Giles Laurent, [gileslaurent.com](https://gileslaurent.com/),
 License [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
@@ -12,8 +12,8 @@ License [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Get Started
 
-Requires Python 3.11+, Exif Turbo with an unlocked database and MCP enabled, and
-Ollama with a vision model. Enable custom tagging in Exif Turbo to save changes.
+Requires Python 3.11+, DonkeyLens with an unlocked database and MCP enabled, and
+Ollama with a vision model. Enable custom tagging in DonkeyLens to save changes.
 
 ```sh
 python -m venv .venv
@@ -26,7 +26,7 @@ Activate with `.venv\Scripts\Activate.ps1` in PowerShell or
 
 ```sh
 python -m pip install -e .
-tag-exif-turbo
+donkeylens-tagger
 ```
 
 Set the service URLs and model in **Settings** or [.env.example](.env.example).
@@ -35,7 +35,13 @@ Defaults are MCP at `http://127.0.0.1:8765/mcp`, Ollama at
 Models are not downloaded automatically.
 
 Choose an image source, review the suggestions, then **Apply Changes** or **Skip**.
-Applying updates Exif Turbo's sidecar and index, not the original image file.
+Applying updates DonkeyLens's sidecar and index, not the original image file.
+
+### Upgrading from Exif Turbo AI Tagger
+
+Close the old app, then run `python -m pip uninstall tag-exif-turbo` in its
+environment before installing the renamed package. Launch it with
+`donkeylens-tagger`. Your saved settings and pending reviews stay in place.
 
 ## Learn More
 

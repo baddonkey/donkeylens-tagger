@@ -1,7 +1,7 @@
 # User Guide
 
-Exif Turbo AI Tagger helps you review image tags and descriptions suggested by
-Ollama, then save only the changes you approve through Exif Turbo.
+DonkeyLens Tagger helps you review image tags and descriptions suggested by
+Ollama, then save only the changes you approve through DonkeyLens.
 
 ## Contents
 
@@ -25,11 +25,11 @@ service addresses. Photo sources and licences are listed in
 
 ## 1. Before You Start
 
-You need Exif Turbo running with its database unlocked and MCP enabled, plus
+You need DonkeyLens running with its database unlocked and MCP enabled, plus
 Ollama with the configured vision model installed. Enable custom tagging in
-Exif Turbo if you want to save changes. Models are not downloaded automatically.
+DonkeyLens if you want to save changes. Models are not downloaded automatically.
 
-Open **Settings** with the gear button or `Ctrl+,` to check the Exif Turbo MCP URL,
+Open **Settings** with the gear button or `Ctrl+,` to check the DonkeyLens MCP URL,
 Ollama API URL and vision-model name. Environment variables take precedence over
 saved service settings; see [the configuration example](../.env.example).
 
@@ -52,11 +52,11 @@ taskbar icon rather than Python's icon.
 
 ## 2. Choose Images
 
-Use the image-source dropdown to select an image set from the active Exif Turbo
+Use the image-source dropdown to select an image set from the active DonkeyLens
 database. The counter shows your position. The progress bar is animated while
 work is in progress.
 
-Choose **Current selected image** to review only the image selected in Exif Turbo.
+Choose **Current selected image** to review only the image selected in DonkeyLens.
 After changing the selection there, click **Reload image** in the tagger. A pending
 review must be resolved before reloading, so a different image cannot silently
 replace your draft.
@@ -78,7 +78,7 @@ pinch gesture or plus/minus controls to zoom, then drag an enlarged image to
 pan. The fit control returns to the fitted view. Zoom is limited to 12x.
 
 The header shows original image dimensions when available. The footer labels
-preview dimensions separately. Analysis uses the preview supplied by Exif Turbo,
+preview dimensions separately. Analysis uses the preview supplied by DonkeyLens,
 which may be smaller than the original. Original RAW files are not decoded
 directly by the tagger.
 
@@ -140,7 +140,7 @@ inclusion.
 toggles. Turning it off restores your individual choices. Excluding an embedded
 tag does not remove a custom tag with the same wording.
 
-These choices affect derivative copies produced by Exif Turbo. They do not change
+These choices affect derivative copies produced by DonkeyLens. They do not change
 the original image, erase its metadata or remove it from source metadata search.
 They remain local until Apply Changes. Derivative export itself is done in Exif
 Turbo, not in this app.
@@ -205,7 +205,7 @@ or only exclusion changes; tag suggestions are not required. Custom tagging and
 the corresponding MCP capabilities must be enabled. Unavailable controls are
 disabled.
 
-Exif Turbo saves to its sidecar and index, not the original image bytes. There
+DonkeyLens saves to its sidecar and index, not the original image bytes. There
 is no automatic approval. A successful Apply advances to the next image or
 completes the review when there are no more images.
 
@@ -241,7 +241,7 @@ button after making external service changes.
 
 **Reset local review progress** discards local drafts and starts from the first
 image. A confirmation protects against accidental resets. It does not undo tags,
-descriptions or exclusions already saved by Exif Turbo.
+descriptions or exclusions already saved by DonkeyLens.
 
 ![The same smoke-test review in the light theme](screenshots/light-theme.png)
 
@@ -255,7 +255,7 @@ The error banner explains a failed operation. **Retry** reconnects unavailable
 services or retries analysis as appropriate. The question-mark button opens
 connection details, including discovered MCP capabilities.
 
-For unavailable MCP, unlock the Exif Turbo database, enable MCP and check the
+For unavailable MCP, unlock the DonkeyLens database, enable MCP and check the
 URL. For Ollama, check the endpoint, exact model name and vision support. After
 an inference timeout, inspect model load and available memory in Ollama; the app
 preserves your review.
@@ -267,7 +267,7 @@ finish remaining changes. Do not assume failure means nothing was saved.
 Navigation and Skip stay blocked until reconciliation.
 
 If the selected image or database identity changes, the app refuses an unverified
-write. Confirm the intended database and image in Exif Turbo. A saved-review
+write. Confirm the intended database and image in DonkeyLens. A saved-review
 identity mismatch may require resetting local progress after checking the target.
 
 ## 10. Keyboard Shortcuts
@@ -291,7 +291,7 @@ button also sends the embedded caption. That service may be remote if you
 configured a remote endpoint.
 
 Local history contains image paths, draft metadata and request snapshots, but
-not preview image bytes. Exif Turbo sidecars remain subject to the permissions
+not preview image bytes. DonkeyLens sidecars remain subject to the permissions
 and backup policy of their image folders. Review screenshots before sharing:
 they can reveal image content, filenames, captions and service addresses.
 

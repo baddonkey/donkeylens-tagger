@@ -1,4 +1,4 @@
-# Exif Turbo AI Tagger: Project Specification
+# DonkeyLens Tagger: Project Specification
 
 For illustrated, task-oriented instructions, see the [user guide](user-guide.md).
 Screenshot photo sources and licences are listed in the
@@ -26,12 +26,12 @@ outside the current scope.
 - Runtime dependencies and exact versions: ../pyproject.toml.
 - Development dependencies: the optional `dev` extra, installed with
   `.venv/bin/python -m pip install -e '.[dev]'`.
-- Exif Turbo MCP: http://127.0.0.1:8765/mcp.
+- DonkeyLens MCP: http://127.0.0.1:8765/mcp.
 - Ollama API: http://127.0.0.1:11434.
 - Default vision model: qwen3-vl:4b-instruct-q8_0.
 - Startup target: restore saved progress, otherwise use the optional
   DEFAULT_IMAGE_SET preference or the first available set. No specific name is required.
-- Exif Turbo must have an unlocked database and MCP enabled. Custom tagging must
+- DonkeyLens must have an unlocked database and MCP enabled. Custom tagging must
   be enabled to permit writes.
 
 Settings persists endpoint and model preferences. Environment variables override
@@ -41,8 +41,8 @@ unloaded automatically. Other platforms require compatible Qt wheels and remain
 uncertified.
 
 The source checkout starts with `.venv/bin/python main.py`. Installation also
-provides `.venv/bin/tag-exif-turbo`; with the virtual environment activated, the
-command is `tag-exif-turbo`.
+provides `.venv/bin/donkeylens-tagger`; with the virtual environment activated, the
+command is `donkeylens-tagger`.
 
 ## Versioning and Packaging
 
@@ -64,7 +64,7 @@ This Python package is not a signed macOS application bundle or Windows installe
 ## Interface
 
 The ApplicationWindow contains a toolbar with service status, image-source selector
-(an image set or the current Exif Turbo selection as a single-image target),
+(an image set or the current DonkeyLens selection as a single-image target),
 image index, progress and settings; a horizontal resizable SplitView; and an
 action bar with Previous, Next, Regenerate, Skip, Apply Changes and Quit.
 
@@ -115,7 +115,7 @@ The Tags preview ends with Proposed derivative tags, combining reviewed custom t
 and included embedded keywords. Description retains its derivative description preview;
 Metadata displays only raw image metadata.
 These previews reflect draft changes, not persisted results, and remain outside the
-tab's scrolling content. Embedded text extraction and composition match Exif Turbo's
+tab's scrolling content. Embedded text extraction and composition match DonkeyLens's
 export behavior, including XMP language variants and IFD0 descriptions.
 The QML Theme singleton owns
 dark/light colors, typography and spacing. Dropdown text has explicit theme-aware
@@ -137,10 +137,13 @@ to run beside an existing instance instead of claiming a successful diagnostic.
 On Windows, ExifTurbo.AITagger is set as the explicit process AppUserModelID before
 QGuiApplication is created. The application icon is also assigned directly to the
 QML window, keeping taskbar identity and branding separate from the Python host.
+The Qt storage identity and local activation socket also keep their original
+names so existing settings, review progress and instance activation survive the
+rename.
 
 Application icons use lens-and-tag artwork on opaque white backgrounds. PNG sizes
-range from 16 to 1024 pixels. Native assets are ../assets/tag-exif-turbo.icns for
-macOS and ../assets/tag-exif-turbo.ico for Windows. Restart to load changed artwork.
+range from 16 to 1024 pixels. Native assets are ../assets/donkeylens-tagger.icns for
+macOS and ../assets/donkeylens-tagger.ico for Windows. Restart to load changed artwork.
 The README hero image is readme_hs.png in this directory.
 
 ## Approval Workflow
@@ -149,7 +152,7 @@ The README hero image is readme_hs.png in this directory.
 2. Resolve the saved target, optional configured set preference, or first
   available set.
 3. Load one image with previews enabled at the saved offset or offset 0 for a new
-  set review. In current-image mode, load the image selected in Exif Turbo. Verify
+  set review. In current-image mode, load the image selected in DonkeyLens. Verify
   a restored image's ID and path before restoring its draft.
 4. Display the actual preview and send its complete encoded bytes to Ollama.
 5. Validate and display 5-10 distinct, meaningful tags and a factual description.
@@ -190,8 +193,10 @@ write sequence, while the UI uses metadata-oriented status messages.
 
 ## MCP and Image Handling
 
+The client accepts the `donkeylens` server name and `donkeylens://` preview
+resources, as well as the legacy `exif-turbo` name and `exif-turbo://` resources.
 Discovered schemas are validated before tool calls; parameters and response
-formats are not invented. The known Exif Turbo capabilities are list_image_sets,
+formats are not invented. The known DonkeyLens capabilities are list_image_sets,
 get_image_set_images, preview resources, and set_custom_tags_batch.
 Current-image mode is available when the optional get_selected_image tool is
 present; it loads the selection through that tool and rechecks its ID and path
@@ -215,7 +220,7 @@ Replace checks the saved custom-tag baseline before writing and requires exact
 case-insensitive tag-set readback, not just the presence of requested labels.
 A replacement already confirmed by readback is not replayed after interruption.
 Mode, retained saved tags, target and baseline are journaled with the review;
-legacy drafts default to Merge. Exif Turbo updates its sidecar and index, not the original image.
+legacy drafts default to Merge. DonkeyLens updates its sidecar and index, not the original image.
 Metadata is reread before applying to detect conflicting external field edits;
 current-image selection is rechecked before each write. No client-supplied revision
 or combined transaction is exposed, so this is not an atomic multi-field save.
@@ -358,7 +363,7 @@ them before publishing. The ignored artifacts directory is not documentation.
 
 ## Troubleshooting
 
-- MCP unavailable: unlock Exif Turbo, enable MCP, check the port and reconnect.
+- MCP unavailable: unlock DonkeyLens, enable MCP, check the port and reconnect.
   Diagnostics exposes discovered tool schemas.
 - Model missing: manually run the exact ollama pull command shown by the app.
 - Inference timeout: inspect ollama ps and memory pressure. An oversized context

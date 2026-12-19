@@ -13,7 +13,7 @@ ApplicationWindow {
     minimumWidth: 920
     minimumHeight: 640
     visible: true
-    title: "Exif Turbo AI Tagger"
+    title: "DonkeyLens Tagger"
     color: Theme.background
     font.family: Theme.font
     font.pixelSize: 14

@@ -3,9 +3,9 @@ requires = ["hatchling>=1.27,<2"]
 build-backend = "hatchling.build"
 
 [project]
-name = "tag-exif-turbo"
+name = "donkeylens-tagger"
 version = "0.0.1"
-description = "Native Qt Quick image-tagging reviewer for Exif Turbo MCP and Ollama"
+description = "Native Qt Quick image-tagging reviewer for DonkeyLens MCP and Ollama"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
@@ -30,7 +30,7 @@ dev = [
 ]
 
 [project.scripts]
-tag-exif-turbo = "main:main"
+donkeylens-tagger = "main:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["backend"]

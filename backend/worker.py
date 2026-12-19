@@ -41,7 +41,7 @@ def select_startup_set(sets: list[dict], preferred: str = "", saved: dict | None
             raise ValueError("The configured initial image set is missing or ambiguous.")
         return matches[0]
     if not sets:
-        raise ValueError("No image sets are available. Create an image set in Exif Turbo first.")
+        raise ValueError("No image sets are available. Create an image set in DonkeyLens first.")
     return sets[0]
 
 

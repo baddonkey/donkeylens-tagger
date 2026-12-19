@@ -50,7 +50,7 @@ def test_application_icon_assets(gui):
         for horizontal, vertical in ((0, 0), (size - 1, 0), (0, size - 1), (size - 1, size - 1)):
             assert image.pixelColor(horizontal, vertical).name() == "#ffffff"
     for suffix in ("png", "ico", "icns"):
-        icon = QIcon(str(assets / f"tag-exif-turbo.{suffix}"))
+        icon = QIcon(str(assets / f"donkeylens-tagger.{suffix}"))
         assert not icon.pixmap(128, 128).isNull(), suffix
 
 

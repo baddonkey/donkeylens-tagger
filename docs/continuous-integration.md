@@ -2,7 +2,7 @@
 
 Pull requests and pushes to `main` run the Quality and CodeQL workflows. Both can
 also be started manually from GitHub Actions and run weekly on Mondays (04:15 and
-04:35 UTC respectively). No real Exif Turbo instance, Ollama model, GPU, container
+04:35 UTC respectively). No real DonkeyLens instance, Ollama model, GPU, container
 runtime or private database is needed.
 
 ## Required Checks
@@ -69,9 +69,9 @@ The transport tests add real loopback servers on dynamically allocated ports:
 An autouse test guard blocks requests from both `httpx` and the MCP SDK's `httpx2`
 unless they use a mock transport or a fixture explicitly registers that loopback
 endpoint. A forgotten real-service call fails immediately instead of contacting
-an installed Exif Turbo instance or downloading a model.
+an installed DonkeyLens instance or downloading a model.
 
-These fixtures test the client contract, not Exif Turbo's encrypted database,
+These fixtures test the client contract, not DonkeyLens's encrypted database,
 sidecar implementation, or model quality. They are deliberately not full service
 replicas. Use the documented read-only live check manually against disposable
 sample data when validating a real service/model release; it is not a required

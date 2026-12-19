@@ -7,6 +7,7 @@ from PySide6.QtCore import QLockFile, QObject, Qt, Signal
 from PySide6.QtNetwork import QLocalServer, QLocalSocket
 
 
+# Preserve existing Windows taskbar pin associations.
 APP_ID = "ExifTurbo.AITagger"
 
 
@@ -17,6 +18,7 @@ class SingleInstance(QObject):
         super().__init__(parent)
         directory.mkdir(parents=True, exist_ok=True)
         digest = hashlib.sha256(str(directory.resolve()).encode("utf-8")).hexdigest()[:24]
+        # Old and new launchers must be able to activate each other's windows.
         self._name = f"tag-exif-turbo-{digest}"
         self._lock = QLockFile(str(directory / "instance.lock"))
         self._lock.setStaleLockTime(0)

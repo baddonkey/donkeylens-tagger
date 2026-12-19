@@ -14,7 +14,7 @@ Dialog {
     ColumnLayout {
         anchors.fill: parent
         spacing: 12
-        Label { text: "Exif Turbo MCP" }
+        Label { text: "DonkeyLens MCP" }
         TextField { id: mcp; Layout.fillWidth: true; selectByMouse: true }
         Label { text: "Ollama API" }
         TextField { id: ollama; Layout.fillWidth: true; selectByMouse: true }

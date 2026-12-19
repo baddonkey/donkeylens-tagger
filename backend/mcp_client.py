@@ -68,8 +68,8 @@ class McpClient:
             async with ClientSession(streams[0], streams[1], read_timeout_seconds=config.request_timeout) as session:
                 async with asyncio.timeout(config.request_timeout):
                     info = await session.initialize()
-                    if info.server_info.name != "exif-turbo":
-                        raise ValueError("Unsupported MCP server. Expected exif-turbo.")
+                    if info.server_info.name not in {"donkeylens", "exif-turbo"}:
+                        raise ValueError("Unsupported MCP server. Expected DonkeyLens (donkeylens or exif-turbo).")
                     client = cls(session, config)
                     await client.discover()
                 yield client
@@ -167,7 +167,7 @@ class McpClient:
 
     async def fetch_selected_image(self, include_preview: bool = True) -> dict:
         if not self.can_read_selected_image:
-            raise ValueError("The connected Exif Turbo server does not expose get_selected_image.")
+            raise ValueError("The connected DonkeyLens server does not expose get_selected_image.")
         payload, _ = await self.call("get_selected_image", {"include_preview": include_preview})
         if not isinstance(payload, dict):
             raise ValueError("Unsupported selected-image response.")
@@ -242,7 +242,7 @@ class McpClient:
                     raise ValueError("Encoded image is too large.")
                 return base64.b64decode(item.data, validate=True)
         resource = record.get("preview_uri")
-        if resource and str(resource).startswith("exif-turbo://"):
+        if resource and str(resource).startswith(("donkeylens://", "exif-turbo://")):
             async with asyncio.timeout(self.config.request_timeout):
                 result = await self.session.read_resource(resource)
             for content in result.contents:
