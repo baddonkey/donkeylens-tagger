@@ -1,5 +1,7 @@
 # DonkeyLens Tagger
 
+<img src="assets/brand01.png" alt="DonkeyLens logo: a donkey with a welding goggle over one eye" width="25%">
+
 A desktop companion to [DonkeyLens](https://github.com/baddonkey/donkeylens) and
 [Ollama](https://ollama.com/). Review AI-generated tags and descriptions, choose
 which embedded metadata to include, and save only the changes you approve.
